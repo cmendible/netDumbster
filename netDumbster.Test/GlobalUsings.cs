@@ -10,6 +10,8 @@ global using System.Threading.Tasks;
 global using netDumbster.smtp;
 global using netDumbster.smtp.Logging;
 global using MimeKit;
+global using MailKit;
 global using MailKit.Net.Smtp;
 global using Xunit;
 global using Xunit.Sdk;
+global using Xunit.v3;

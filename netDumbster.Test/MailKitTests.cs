@@ -27,7 +27,7 @@ public class MailKitTests : IDisposable
             ServerCertificateValidationCallback = (_, __, ___, ____) => true
         };
 
-        await client.ConnectAsync("localhost", _server.Configuration.Port, false).ConfigureAwait(true);
+        await client.ConnectAsync("localhost", _server.Configuration.Port, false, TestContext.Current.CancellationToken).ConfigureAwait(true);
         client.AuthenticationMechanisms.Remove("XOAUTH2");
 
         var from = new MailboxAddress("from", "carlos@netdumbster.com");
@@ -41,7 +41,7 @@ public class MailKitTests : IDisposable
         message.Body = new TextPart("plain") { Text = expectedBody };
         message.Headers.Add("empty-value", string.Empty);
 
-        client.Send(message);
+        client.Send(message, TestContext.Current.CancellationToken);
 
         Assert.Equal(1, _server.ReceivedEmailCount);
         Assert.Equal(expectedBody, _server.ReceivedEmail[0].MessageParts[0].BodyData);
