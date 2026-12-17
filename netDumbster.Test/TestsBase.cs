@@ -31,7 +31,7 @@ public class TestsBase : IDisposable
     public void Addresses_Are_Correct()
     {
         using SmtpClient client = new();
-        client.Connect("localhost", server.Configuration.Port, false);
+        client.Connect("localhost", server.Configuration.Port, false, TestContext.Current.CancellationToken);
         var from = new MailboxAddress("from", "carlos@netdumbster.com");
         var to = new[]
         {
@@ -61,7 +61,7 @@ public class TestsBase : IDisposable
         message.Bcc.AddRange(bcc);
         message.Subject = "test";
 
-        client.Send(message);
+        client.Send(message, TestContext.Current.CancellationToken);
 
         var receivedMessage = server.ReceivedEmail[0];
 
@@ -144,7 +144,7 @@ public class TestsBase : IDisposable
     {
         using (SmtpClient client = new())
         {
-            client.Connect("localhost", server.Configuration.Port, false);
+            client.Connect("localhost", server.Configuration.Port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -162,7 +162,7 @@ public class TestsBase : IDisposable
 
             message.Body = builder.ToMessageBody();
 
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(1, server.ReceivedEmailCount);
@@ -180,7 +180,7 @@ public class TestsBase : IDisposable
     {
         using (SmtpClient client = new())
         {
-            client.Connect("localhost", server.Configuration.Port, false);
+            client.Connect("localhost", server.Configuration.Port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -205,7 +205,7 @@ public class TestsBase : IDisposable
 
             message.Body = builder.ToMessageBody();
 
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(1, server.ReceivedEmailCount);
@@ -238,7 +238,7 @@ public class TestsBase : IDisposable
 
         using (SmtpClient client = new())
         {
-            client.Connect("localhost", server.Configuration.Port, false);
+            client.Connect("localhost", server.Configuration.Port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -254,7 +254,7 @@ public class TestsBase : IDisposable
             };
 
             message.Body = builder.ToMessageBody();
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(1, server.ReceivedEmailCount);
@@ -266,7 +266,7 @@ public class TestsBase : IDisposable
     {
         using (SmtpClient client = new())
         {
-            client.Connect("localhost", server.Configuration.Port, false);
+            client.Connect("localhost", server.Configuration.Port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -280,7 +280,7 @@ public class TestsBase : IDisposable
             message.XPriority = XMessagePriority.Highest;
             message.Importance = MessageImportance.High;
 
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(1, server.ReceivedEmailCount);
@@ -296,7 +296,7 @@ public class TestsBase : IDisposable
         string body = string.Empty;
         using (SmtpClient client = new())
         {
-            client.Connect("localhost", server.Configuration.Port, false);
+            client.Connect("localhost", server.Configuration.Port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -317,7 +317,7 @@ public class TestsBase : IDisposable
 
             message.Body = builder.ToMessageBody();
 
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(1, server.ReceivedEmailCount);
@@ -332,7 +332,7 @@ public class TestsBase : IDisposable
         string body = string.Empty;
         using (SmtpClient client = new())
         {
-            client.Connect("localhost", server.Configuration.Port, false);
+            client.Connect("localhost", server.Configuration.Port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -348,7 +348,7 @@ public class TestsBase : IDisposable
 
             message.Body = builder.ToMessageBody();
 
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
 
         Assert.Equal(1, server.ReceivedEmailCount);
@@ -398,7 +398,7 @@ public class TestsBase : IDisposable
         using (SimpleSmtpServer emailServer = StartServer(port))
         {
             var client = new SmtpClient();
-            client.Connect(host, port, false);
+            client.Connect(host, port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -413,13 +413,13 @@ public class TestsBase : IDisposable
             };
             message.Body = builder.ToMessageBody();
 
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
 
         using (SimpleSmtpServer emailServer = StartServer(port))
         {
             using SmtpClient client = new();
-            client.Connect(host, port, false);
+            client.Connect(host, port, false, TestContext.Current.CancellationToken);
             var from = new MailboxAddress("from", "carlos@netdumbster.com");
             var to = new MailboxAddress("to", "karina@netdumbster.com");
 
@@ -434,7 +434,7 @@ public class TestsBase : IDisposable
             };
             message.Body = builder.ToMessageBody();
 
-            client.Send(message);
+            client.Send(message, TestContext.Current.CancellationToken);
         }
     }
 
@@ -485,7 +485,7 @@ public class TestsBase : IDisposable
         var config = Configuration.Configure();
         using var simpleServer = SimpleSmtpServer.Start(config.WithRandomPort().Port);
         SmtpClient client = new();
-        client.Connect("localhost", simpleServer.Configuration.Port, false);
+        client.Connect("localhost", simpleServer.Configuration.Port, false, TestContext.Current.CancellationToken);
 
         var from = new MailboxAddress("from", "carlos@netdumbster.com");
         var to = new MailboxAddress("to", "karina@netdumbster.com");
@@ -503,7 +503,7 @@ public class TestsBase : IDisposable
 
         for (int messageNo = 0; messageNo < 2; messageNo++)
         {
-            await client.SendAsync(message);
+            await client.SendAsync(message, TestContext.Current.CancellationToken);
 
             Assert.Equal(messageNo + 1, simpleServer.ReceivedEmailCount);
         }

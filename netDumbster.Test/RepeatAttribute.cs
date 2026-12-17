@@ -18,9 +18,16 @@ public class RepeatAttribute : DataAttribute
         times = count;
     }
 
-    public override IEnumerable<object[]> GetData(MethodInfo testMethod)
+    public override ValueTask<IReadOnlyCollection<ITheoryDataRow>> GetData(MethodInfo testMethod, DisposalTracker disposalTracker)
     {
-        return Enumerable.Repeat(Array.Empty<object>(), times);
+        IReadOnlyCollection<ITheoryDataRow> rows = Enumerable
+            .Range(0, times)
+            .Select(_ => (ITheoryDataRow)new TheoryDataRow())
+            .ToArray();
+
+        return new ValueTask<IReadOnlyCollection<ITheoryDataRow>>(rows);
     }
+
+    public override bool SupportsDiscoveryEnumeration() => true;
 }
 

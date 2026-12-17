@@ -8,7 +8,11 @@ public static class MailMessageMimeParser
 {
     public static MailMessage ParseMessage(string mimeMail)
     {
-        var mimeMessage = MimeMessage.Load(new MemoryStream(Encoding.UTF8.GetBytes(mimeMail)));
+        using var stream = new MemoryStream(Encoding.UTF8.GetBytes(mimeMail));
+
+        // MimeKit 5 copies the MIME part content into memory by default (MimeContentStorage.Memory),
+        // and ConvertToMailMessage copies everything it needs, so the message can be disposed afterwards.
+        using var mimeMessage = MimeMessage.Load(stream);
 
         return mimeMessage.ConvertToMailMessage();
     }
